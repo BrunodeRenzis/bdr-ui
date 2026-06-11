@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bdr-ui · componentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Carga la librería compilada (namespace bdr-ui). -->
+    <script type="module" src="/build/bdr-ui.esm.js"></script>
+    <script nomodule src="/build/bdr-ui.js"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Inter", system-ui, sans-serif;
+        color: #e6e8ef;
+        background:
+          radial-gradient(120% 120% at 0% 0%, rgba(124, 92, 255, 0.16) 0%, transparent 55%),
+          radial-gradient(120% 120% at 100% 0%, rgba(34, 211, 238, 0.1) 0%, transparent 55%),
+          #0b0e14;
+        padding: clamp(28px, 6vw, 72px);
+        box-sizing: border-box;
+      }
+      header {
+        margin-bottom: 48px;
+      }
+      .brand {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        background: linear-gradient(135deg, #7c5cff, #22d3ee);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sub {
+        color: #8a90a2;
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 18px;
+      }
+      .demo {
+        background: #12151f;
+        border: 1px solid #232838;
+        border-radius: 16px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .demo h3 {
+        margin: 0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: #7c5cff;
+        font-weight: 500;
+      }
+      .demo .stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        min-height: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">bdr-ui</div>
+      <div class="sub">Librería de Web Components · Bruno De Renzis Rubinetti</div>
+    </header>
+
+    <div class="grid">
+      <div class="demo">
+        <h3>&lt;bdr-button&gt;</h3>
+        <div class="stage">
+          <bdr-button>Comprar</bdr-button>
+          <bdr-button variant="ghost">Cancelar</bdr-button>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-badge&gt;</h3>
+        <div class="stage">
+          <bdr-badge>nuevo</bdr-badge>
+          <bdr-badge tone="cian">beta</bdr-badge>
+          <bdr-badge tone="ok">activo</bdr-badge>
+          <bdr-badge tone="warn">obra</bdr-badge>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-switch&gt;</h3>
+        <div class="stage">
+          <bdr-switch on></bdr-switch>
+          <bdr-switch></bdr-switch>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-slider&gt;</h3>
+        <div class="stage">
+          <bdr-slider min="0" max="100" value="40"></bdr-slider>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-input&gt;</h3>
+        <div class="stage">
+          <bdr-input label="Email" type="email" placeholder="vos@correo.com"></bdr-input>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-spinner&gt;</h3>
+        <div class="stage">
+          <bdr-spinner size="28"></bdr-spinner>
+          <bdr-spinner size="44"></bdr-spinner>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-tooltip&gt;</h3>
+        <div class="stage">
+          <bdr-tooltip text="Se guarda automáticamente">
+            <bdr-button variant="ghost">Pasá el mouse</bdr-button>
+          </bdr-tooltip>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-tabs&gt;</h3>
+        <div class="stage">
+          <bdr-tabs labels="Resumen, Detalles, Specs">
+            <div>Una vista general del proyecto.</div>
+            <div>Acá van los detalles finos.</div>
+            <div>Specs técnicas y dependencias.</div>
+          </bdr-tabs>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-card&gt;</h3>
+        <div class="stage">
+          <bdr-card>
+            <span slot="title">Proyecto X</span>
+            <span slot="desc">Slots nombrados y Shadow DOM real.</span>
+          </bdr-card>
+        </div>
+      </div>
+
+      <div class="demo">
+        <h3>&lt;bdr-modal&gt;</h3>
+        <div class="stage">
+          <bdr-button id="open-modal">Abrir modal</bdr-button>
+          <bdr-modal heading="Confirmar acción">¿Querés continuar con esta operación?</bdr-modal>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Demo del modal: el botón lo abre.
+      document.getElementById("open-modal").addEventListener("click", () => {
+        document.querySelector("bdr-modal").setAttribute("open", "");
+      });
+    </script>
+  </body>
+</html>
