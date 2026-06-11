@@ -52,14 +52,6 @@ import "bdr-ui/components/bdr-button.js";
 
 Cada componente incluye un `readme.md` autogenerado con su API completa (props, eventos y slots).
 
-## Desarrollo
-
-```bash
-npm install
-npm start        # dev server con todos los componentes
-npm run build    # compila la librería a dist/
-```
-
 ## Licencia
 
 MIT © Bruno De Renzis Rubinetti
