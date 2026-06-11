@@ -1,11 +1,11 @@
 # bdr-ui
 
-Librería de **Web Components** premium de Bruno De Renzis Rubinetti, construida con
-[Stencil](https://stenciljs.com/). Componentes estándar (Custom Elements + Shadow DOM):
-funcionan en cualquier framework o en HTML puro.
+[![npm version](https://img.shields.io/npm/v/bdr-ui.svg)](https://www.npmjs.com/package/bdr-ui)
+[![license](https://img.shields.io/npm/l/bdr-ui.svg)](./LICENSE)
 
-> Estos componentes nacieron en el playground del portfolio y se empaquetaron acá
-> como librería instalable.
+Librería de **Web Components** premium construida con [Stencil](https://stenciljs.com/).
+Componentes estándar (Custom Elements + Shadow DOM): funcionan en cualquier framework
+—React, Vue, Angular, Svelte— o en HTML puro, sin dependencias.
 
 ## Instalación
 
@@ -15,22 +15,23 @@ npm install bdr-ui
 
 ## Uso
 
-### Con bundler (Vite, Webpack, etc.)
+### Con bundler (Vite, Webpack, …)
+
+Importá cada componente que necesites: se registra solo y es tree-shakeable.
 
 ```js
-import { defineCustomElements } from "bdr-ui/loader";
-defineCustomElements();
+import "bdr-ui/components/bdr-button.js";
 ```
 
 ```html
 <bdr-button variant="primary">Comprar</bdr-button>
-<bdr-badge tone="ok">activo</bdr-badge>
 ```
 
 ### Desde HTML puro (CDN)
 
 ```html
 <script type="module" src="https://unpkg.com/bdr-ui/dist/bdr-ui/bdr-ui.esm.js"></script>
+
 <bdr-spinner size="44"></bdr-spinner>
 ```
 
@@ -49,18 +50,16 @@ defineCustomElements();
 | `<bdr-card>` | Tarjeta con slots `title` y `desc`. |
 | `<bdr-spinner>` | Indicador de carga; atributo `size`. |
 
-Cada componente tiene su `readme.md` autogenerado con su API completa.
+Cada componente incluye un `readme.md` autogenerado con su API completa (props, eventos y slots).
 
 ## Desarrollo
 
 ```bash
+npm install
 npm start        # dev server con todos los componentes
 npm run build    # compila la librería a dist/
 ```
 
-## Publicar
+## Licencia
 
-```bash
-npm run build
-npm publish      # requiere estar logueado en npm (npm login)
-```
+MIT © Bruno De Renzis Rubinetti
